@@ -7,13 +7,13 @@ COPY ServiceCenter (center_id, name, address)
 COPY Examiner (examiner_id, center_id, full_name, phone)
     FROM '/data/examiners.csv' WITH (FORMAT csv, HEADER true);
 
-COPY TestVehicle (vehicle_id, center_id, registration_number, brand, model)
+COPY TestVehicle (vehicle_id, center_id, registration_number, brand, model, transmission)
     FROM '/data/test_vehicles.csv' WITH (FORMAT csv, HEADER true);
 
 COPY Route (route_id, center_id, route_name, start_location, description, estimated_duration)
     FROM '/data/routes.csv' WITH (FORMAT csv, HEADER true);
 
-COPY Candidate (candidate_id, full_name, phone, email)
+COPY Candidate (candidate_id, full_name, phone, email, trained_transmission)
     FROM '/data/candidates.csv' WITH (FORMAT csv, HEADER true);
 
 COPY TestSession (session_id, center_id, examiner_id, vehicle_id, start_time, end_time, status)

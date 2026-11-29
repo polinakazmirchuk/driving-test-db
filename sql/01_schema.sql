@@ -2,7 +2,9 @@ DROP SCHEMA IF EXISTS driving_test CASCADE;
 CREATE SCHEMA driving_test;
 
 ALTER DATABASE driving_test SET search_path TO driving_test, public;
+ALTER DATABASE driving_test SET timezone TO 'Europe/Kyiv';
 SET search_path TO driving_test, public;
+SET timezone TO 'Europe/Kyiv';
 
 CREATE TABLE ServiceCenter (
     center_id   integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -14,7 +16,8 @@ CREATE TABLE Candidate (
     candidate_id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     full_name    text NOT NULL,
     phone        text NOT NULL,
-    email        text NOT NULL UNIQUE
+    email        text NOT NULL UNIQUE,
+    trained_transmission text NOT NULL CHECK (trained_transmission IN ('automatic', 'manual'))
 );
 
 CREATE TABLE Examiner (
@@ -29,7 +32,8 @@ CREATE TABLE TestVehicle (
     center_id           integer NOT NULL REFERENCES ServiceCenter (center_id),
     registration_number text NOT NULL UNIQUE,
     brand               text NOT NULL,
-    model               text NOT NULL
+    model               text NOT NULL,
+    transmission        text NOT NULL CHECK (transmission IN ('automatic', 'manual'))
 );
 
 CREATE TABLE Route (
@@ -66,6 +70,35 @@ CREATE TABLE Reservation (
 CREATE UNIQUE INDEX one_active_reservation_per_session
     ON Reservation (session_id)
     WHERE status = 'active';
+
+CREATE FUNCTION check_reservation_transmission()
+RETURNS trigger
+LANGUAGE plpgsql AS $$
+DECLARE
+    candidate_gearbox text;
+    vehicle_gearbox   text;
+BEGIN
+    SELECT c.trained_transmission INTO candidate_gearbox
+      FROM Candidate c
+     WHERE c.candidate_id = NEW.candidate_id;
+
+    SELECT v.transmission INTO vehicle_gearbox
+      FROM TestSession s
+      JOIN TestVehicle v ON v.vehicle_id = s.vehicle_id
+     WHERE s.session_id = NEW.session_id;
+
+    IF candidate_gearbox = 'automatic' AND vehicle_gearbox = 'manual' THEN
+        RAISE EXCEPTION 'Candidate % was trained on an automatic gearbox and cannot take the exam on a manual vehicle (session %)',
+            NEW.candidate_id, NEW.session_id;
+    END IF;
+
+    RETURN NEW;
+END $$;
+
+CREATE TRIGGER reservation_transmission_check
+    BEFORE INSERT OR UPDATE OF candidate_id, session_id ON Reservation
+    FOR EACH ROW
+    EXECUTE FUNCTION check_reservation_transmission();
 
 CREATE TABLE ReservationHistory (
     history_id     integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
