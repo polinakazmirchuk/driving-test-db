@@ -1,0 +1,90 @@
+# =====================================================================
+# docker-compose.yml — the "recipe" for our working environment.
+# Tells Docker which programs (containers) to start and how to connect them.
+#
+# Start:    docker compose up -d        (run from this folder)
+# Stop:     docker compose down
+# Rebuild the database from scratch:  docker compose down -v  ->  docker compose up -d
+#
+# Credentials (same password everywhere):
+#   pgAdmin  (http://localhost:5050):  examiner@drivingtest.com / parallel_parking
+#   Database (PostgreSQL):             examiner                 / parallel_parking
+# =====================================================================
+
+services:                       # list of containers to start
+
+  # -------------------------------------------------------------------
+  # 1) The PostgreSQL database itself
+  # -------------------------------------------------------------------
+  db:                           # service name. Other containers (e.g. pgAdmin)
+                                # find the database by this name -> host = "db"
+    image: postgres:17          # official PostgreSQL 17 image
+                                # (every team member gets exactly the same version)
+    container_name: driving_test_db   # readable container name in Docker Desktop
+
+    environment:                # settings the postgres image reads on startup
+      POSTGRES_USER: examiner           # database login
+      POSTGRES_PASSWORD: parallel_parking   # database password (the DB is only reachable
+                                            # locally, so a simple password is fine here)
+      POSTGRES_DB: driving_test         # create a database with this name right away
+                                # NOTE: these three values are applied ONLY when the
+                                # database is created for the first time. To change them
+                                # later, run: docker compose down -v
+
+    ports:
+      - "5432:5432"             # "laptop_port:container_port".
+                                # Lets tools on the laptop (psql, DBeaver, PyCharm)
+                                # connect via localhost:5432.
+                                # If 5432 is already taken (another PostgreSQL installed),
+                                # change this to "5433:5432".
+
+    volumes:                    # folders / storage mounted into the container
+      - ./sql:/docker-entrypoint-initdb.d:ro
+                                # Our ./sql folder appears inside the container in the
+                                # special folder docker-entrypoint-initdb.d.
+                                # PostgreSQL runs every *.sql file from there AUTOMATICALLY,
+                                # IN ALPHABETICAL ORDER (that is why files are numbered 01_, 02_...),
+                                # but ONLY ON THE FIRST START, while the database is still empty.
+                                # :ro = read-only, the container cannot modify our files.
+      - pgdata:/var/lib/postgresql/data
+                                # Where PostgreSQL stores the actual data. pgdata is a Docker
+                                # volume (declared at the bottom); it survives container
+                                # restarts and is deleted only by "docker compose down -v".
+
+  # -------------------------------------------------------------------
+  # 2) pgAdmin — web interface for the database (opens in the browser)
+  # -------------------------------------------------------------------
+  pgadmin:
+    image: dpage/pgadmin4       # official pgAdmin 4 image
+    container_name: driving_test_pgadmin
+
+    environment:
+      PGADMIN_DEFAULT_EMAIL: examiner@drivingtest.com   # login to pgAdmin ITSELF
+                                # (pgAdmin requires an email format; the address
+                                #  does not need to exist)
+      PGADMIN_DEFAULT_PASSWORD: parallel_parking        # password to pgAdmin ITSELF
+
+    ports:
+      - "5050:80"               # pgAdmin listens on port 80 inside the container;
+                                # on the laptop we open http://localhost:5050
+
+    volumes:
+      - ./pgadmin/servers.json:/pgadmin4/servers.json:ro
+                                # servers.json pre-registers our database server in pgAdmin:
+                                # Name "driving_test (docker)", Host "db", Port 5432,
+                                # database driving_test, user examiner.
+                                # So nobody has to do Register -> Server by hand.
+                                # The password is not stored there; pgAdmin asks for it once.
+                                # servers.json has no comments because the JSON format
+                                # does not allow them (pgAdmin would fail to read the file).
+                                # Its "Username" must match POSTGRES_USER above.
+      - pgadmin_data:/var/lib/pgadmin
+                                # where pgAdmin keeps its own settings (saved password etc.)
+
+    depends_on:
+      - db                      # start the database first, then pgAdmin
+
+# Named Docker volumes used above
+volumes:
+  pgdata:                       # database data
+  pgadmin_data:                 # pgAdmin settings
