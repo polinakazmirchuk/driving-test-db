@@ -1,0 +1,15 @@
+vehicle_id,center_id,registration_number,brand,model
+1,1,КА8095НН,Hyundai,i30
+2,1,КА0881ММ,Hyundai,i30
+3,1,КА0884ММ,Hyundai,i30
+4,1,КА0887ММ,Citroen,C-Elysee
+5,1,КА0890ММ,Citroen,C-Elysee
+6,1,КА8026НН,Toyota,Corolla
+7,1,АА8045ТХ,Hyundai,Accent
+8,1,КА8028НН,Toyota,Corolla
+9,2,КА0882ММ,Hyundai,i30
+10,2,КА0885ММ,Hyundai,i30
+11,2,КА0891ММ,Citroen,C-Elysee
+12,2,КА8029НН,Toyota,Corolla
+13,2,КА8030НН,Toyota,Corolla
+14,2,АА8047ТХ,Hyundai,Accent
