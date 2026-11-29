@@ -1,0 +1,15 @@
+# .gitignore — files that git must IGNORE (never add to the repository)
+
+# macOS service file: Finder creates it in every folder (icon positions, sorting).
+# It has nothing to do with the project and would only bother teammates.
+.DS_Store
+
+# PyCharm / JetBrains personal project settings (open tabs, window layout).
+# Each teammate has their own; they do not belong in the shared repository.
+.idea/
+
+# File for local secrets / settings, if we ever need one.
+.env
+
+# Log files that programs may create.
+*.log
