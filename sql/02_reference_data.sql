@@ -19,7 +19,7 @@ COPY Candidate (candidate_id, full_name, phone, email, trained_transmission)
 COPY TestSession (session_id, center_id, examiner_id, vehicle_id, start_time, end_time, status)
     FROM '/data/test_sessions.csv' WITH (FORMAT csv, HEADER true);
 
-COPY Reservation (reservation_id, candidate_id, session_id, status, created_at, rescheduled_from_id)
+COPY Reservation (reservation_id, candidate_id, session_id, status, created_at)
     FROM '/data/reservations.csv' WITH (FORMAT csv, HEADER true);
 
 COPY ReservationHistory (history_id, reservation_id, old_status, new_status, changed_at, reason)

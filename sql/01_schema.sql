@@ -63,8 +63,7 @@ CREATE TABLE Reservation (
     session_id          integer NOT NULL REFERENCES TestSession (session_id),
     status              text NOT NULL DEFAULT 'active'
                         CHECK (status IN ('active', 'cancelled', 'deleted', 'completed')),
-    created_at          timestamptz NOT NULL DEFAULT now(),
-    rescheduled_from_id integer UNIQUE REFERENCES Reservation (reservation_id)
+    created_at          timestamptz NOT NULL DEFAULT now()
 );
 
 CREATE TABLE ReservationHistory (
