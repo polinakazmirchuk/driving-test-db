@@ -67,39 +67,6 @@ CREATE TABLE Reservation (
     rescheduled_from_id integer UNIQUE REFERENCES Reservation (reservation_id)
 );
 
-CREATE UNIQUE INDEX one_active_reservation_per_session
-    ON Reservation (session_id)
-    WHERE status = 'active';
-
-CREATE FUNCTION check_reservation_transmission()
-RETURNS trigger
-LANGUAGE plpgsql AS $$
-DECLARE
-    candidate_gearbox text;
-    vehicle_gearbox   text;
-BEGIN
-    SELECT c.trained_transmission INTO candidate_gearbox
-      FROM Candidate c
-     WHERE c.candidate_id = NEW.candidate_id;
-
-    SELECT v.transmission INTO vehicle_gearbox
-      FROM TestSession s
-      JOIN TestVehicle v ON v.vehicle_id = s.vehicle_id
-     WHERE s.session_id = NEW.session_id;
-
-    IF candidate_gearbox = 'automatic' AND vehicle_gearbox = 'manual' THEN
-        RAISE EXCEPTION 'Candidate % was trained on an automatic gearbox and cannot take the exam on a manual vehicle (session %)',
-            NEW.candidate_id, NEW.session_id;
-    END IF;
-
-    RETURN NEW;
-END $$;
-
-CREATE TRIGGER reservation_transmission_check
-    BEFORE INSERT OR UPDATE OF candidate_id, session_id ON Reservation
-    FOR EACH ROW
-    EXECUTE FUNCTION check_reservation_transmission();
-
 CREATE TABLE ReservationHistory (
     history_id     integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     reservation_id integer NOT NULL REFERENCES Reservation (reservation_id),
