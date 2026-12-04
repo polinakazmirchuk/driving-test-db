@@ -33,7 +33,6 @@ VALUES (1, 620, 'active');
 UPDATE TestSession
 SET status = 'booked'
 WHERE session_id = 620;
-
 COMMIT;
 
 
