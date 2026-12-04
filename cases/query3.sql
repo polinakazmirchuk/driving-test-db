@@ -10,3 +10,8 @@ WHERE ea.attendance_status = 'absent'
   AND ts.start_time >= DATE '2026-11-30'
 GROUP BY ts.examiner_id
 ORDER BY total_absences DESC;
+
+-- Індекс
+
+CREATE INDEX idx_attempt_status
+ON ExamAttempt (attendance_status, reservation_id);
