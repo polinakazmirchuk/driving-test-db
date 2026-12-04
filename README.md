@@ -3,10 +3,10 @@
 Командний проєкт з баз даних.
 Команда Mood:) або Sakura.
 
-Iryna Ostryzhniuk
-Sofiia Korolova-Kazanska
-Olha Kagramanyan
-Polina Kazmirchuk
+- Iryna Ostryzhniuk
+- Sofiia Korolova-Kazanska
+- Olha Kagramanyan
+- Polina Kazmirchuk
 
 ## Запуск
 
