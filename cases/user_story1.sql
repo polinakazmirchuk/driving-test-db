@@ -15,7 +15,7 @@ JOIN TestVehicle AS tv ON tv.vehicle_id = ts.vehicle_id
 JOIN ServiceCenter AS sc ON sc.center_id = tv.center_id
 WHERE c.candidate_id = 472
 AND ts.status = 'available'
-AND c.trained_transmission = tv.transmission
+AND (c.trained_transmission = 'manual' OR v.transmission = 'automatic')
 AND start_time > TIMESTAMPTZ '2026-11-30 23:59:59+02'
 ORDER BY ts.start_time;
 
