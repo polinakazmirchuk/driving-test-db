@@ -17,6 +17,10 @@ WHERE session_id = 620;
 
 COMMIT;
 
+--Перевіряємо чи слот доступний
+SELECT session_id, status
+FROM TestSession
+WHERE session_id = 620;
 
 -- Запускаємо по черзі в двох різних сесіях
 BEGIN;
