@@ -268,19 +268,6 @@ WHERE s.status = 'available'
     AND s.start_time < TIMESTAMPTZ '2027-01-01 00:00:00+02'
 ORDER BY s.start_time;
 
--- Перевіряємо початкову кількість бронювань кандидата на грудень
-SELECT
-    r.reservation_id,
-    r.session_id,
-    r.status,
-    s.start_time
-FROM Reservation AS r
-JOIN TestSession AS s
-    ON r.session_id = s.session_id
-WHERE r.candidate_id = 224
-    AND DATE_TRUNC('month', s.start_time) = DATE '2026-12-01'
-ORDER BY s.start_time;
-
 -- Перевіряємо доступність слотів для тестування
 SELECT
     s.session_id,
