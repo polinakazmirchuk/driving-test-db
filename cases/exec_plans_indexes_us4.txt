@@ -1,3 +1,5 @@
+EXPLAIN (ANALYZE, BUFFERS) вставляється після блокування кандидата та слота, перед WITH new_reservation AS.
+
 -- Execution plan до індексації
 "QUERY PLAN"
 "Insert on reservationhistory  (cost=119.30..119.36 rows=1 width=112) (actual time=0.426..0.435 rows=1 loops=1)"
