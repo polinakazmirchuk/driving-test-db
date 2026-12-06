@@ -1,13 +1,16 @@
 DROP SCHEMA IF EXISTS driving_test CASCADE;
 CREATE SCHEMA driving_test;
 
+-- для всіх майбутніх підключень: шукати таблиці спершу в схемі driving_test
 ALTER DATABASE driving_test SET search_path TO driving_test, public;
+-- для всіх майбутніх підключень: показувати час за Києвом
 ALTER DATABASE driving_test SET timezone TO 'Europe/Kyiv';
+-- те саме для поточного підключення, бо ALTER DATABASE діє лише на нові
 SET search_path TO driving_test, public;
 SET timezone TO 'Europe/Kyiv';
 
 CREATE TABLE ServiceCenter (
-    center_id   integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    center_id   integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, -- база сама ставить айдішнік, при появі нових рядків
     name        text NOT NULL UNIQUE,
     address     text NOT NULL
 );
