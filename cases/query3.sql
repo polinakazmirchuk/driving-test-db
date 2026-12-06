@@ -7,6 +7,6 @@ FROM ExamAttempt ea
 JOIN Reservation r ON ea.reservation_id = r.reservation_id
 JOIN TestSession ts ON r.session_id = ts.session_id
 WHERE ea.attendance_status = 'absent'
-  AND ts.start_time >= DATE '2026-11-30'
+  AND ts.start_time <= DATE '2026-11-30'
 GROUP BY ts.examiner_id
 ORDER BY total_absences DESC;
