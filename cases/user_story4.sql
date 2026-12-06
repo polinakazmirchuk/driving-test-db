@@ -268,19 +268,6 @@ WHERE s.status = 'available'
     AND s.start_time < TIMESTAMPTZ '2027-01-01 00:00:00+02'
 ORDER BY s.start_time;
 
--- Перевіряємо початкову кількість бронювань кандидати на грудень
-SELECT
-    r.reservation_id,
-    r.session_id,
-    r.status,
-    s.start_time
-FROM Reservation AS r
-JOIN TestSession AS s
-    ON r.session_id = s.session_id
-WHERE r.candidate_id = 224
-    AND DATE_TRUNC('month', s.start_time) = DATE '2026-12-01'
-ORDER BY s.start_time;
-
 -- Перевіряємо доступність слотів для тестування
 SELECT
     s.session_id,
@@ -290,10 +277,10 @@ SELECT
 FROM TestSession AS s
 JOIN TestVehicle AS v
     ON s.vehicle_id = v.vehicle_id
-WHERE s.session_id IN (853, 854, 862, 866)
+WHERE s.session_id IN (853, 854, 859, 862, 866)
 ORDER BY s.start_time;
 
--- Створюємо два додаткові скасовані бронювання
+-- Створюємо три тимчасові скасовані бронювання
 BEGIN;
 
 INSERT INTO Reservation (
@@ -303,7 +290,8 @@ INSERT INTO Reservation (
 )
 VALUES
     (224, 853, 'cancelled'),
-    (224, 854, 'cancelled')
+    (224, 854, 'cancelled'),
+    (224, 859, 'cancelled')
 RETURNING *;
 
 -- Перевіряємо кількість бронювань після підготовки тестових даних
@@ -611,5 +599,5 @@ ORDER BY s.start_time;
 -- Перевіряємо відновлення статусів слотів
 SELECT session_id, status
 FROM TestSession
-WHERE session_id IN (719, 853, 854, 862, 866)
+WHERE session_id IN (853, 854, 859, 862, 866)
 ORDER BY session_id;
