@@ -29,6 +29,7 @@ JOIN TestVehicle tv
     ON tv.vehicle_id = ts.vehicle_id
 WHERE c.candidate_id = 150
   AND tv.transmission = 'automatic'
+   AND ts.start_time > TIMESTAMP '2026-11-30 23:59:59'
 ORDER BY ts.start_time;
 
 -- Кандидат, який навчався на механіці, бачить доступні сесії з обома типами автомобілів
@@ -48,4 +49,5 @@ JOIN TestVehicle tv
     ON tv.vehicle_id = ts.vehicle_id
 WHERE c.candidate_id = 288
   AND tv.transmission IN ('manual', 'automatic')
+  AND ts.start_time > TIMESTAMP '2026-11-30 23:59:59'
 ORDER BY ts.start_time;

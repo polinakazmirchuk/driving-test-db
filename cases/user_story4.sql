@@ -131,7 +131,6 @@ FROM Reservation
 WHERE candidate_id = 224
     AND session_id = 719;
 
-
 --
 
 BEGIN;
@@ -239,6 +238,47 @@ COMMIT;
 SELECT *
 FROM ReservationHistory
 WHERE reservation_id = 757;
+
+-- Перевіряємо, чи було створено нове бронювання зі статусом active після завершення транзакції
+SELECT *
+FROM Reservation
+WHERE candidate_id = 224
+    AND session_id = 719;
+
+-- Перевіряємо, чи змінився статус обраного слота з available на booked після завершення транзакції
+SELECT session_id, start_time, status
+FROM TestSession
+WHERE session_id = 719;
+
+
+
+
+-- Відновлюємо початковий стан бази даних після транзакції 2
+BEGIN;
+
+-- Видаляємо запис про створення бронювання з історії
+DELETE FROM ReservationHistory
+WHERE reservation_id IN (
+    SELECT reservation_id
+    FROM Reservation
+    WHERE candidate_id = 224
+        AND session_id = 719
+);
+
+-- Видаляємо створене бронювання
+DELETE FROM Reservation
+WHERE candidate_id = 224
+    AND session_id = 719;
+
+-- Повертаємо іспитовому слоту статус available
+UPDATE TestSession
+SET status = 'available'
+WHERE session_id = 719;
+
+COMMIT;
+
+
+
 
 -- Тестування місячного ліміту
 -- Перевіряємо всі бронювання кадидата 224
