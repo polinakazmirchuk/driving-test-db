@@ -73,7 +73,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="t_ReservationHistory" parent="1" style="shape=table;startSize=34;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;fillColor=#f5d0e0;strokeColor=#b0587e;fontSize=14;" value="ReservationHistory" vertex="1">
-          <mxGeometry height="270" width="510" x="40" y="376" as="geometry" />
+          <mxGeometry height="292" width="510" x="40" y="376" as="geometry" />
         </mxCell>
         <mxCell id="r_ReservationHistory_0" parent="t_ReservationHistory" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;strokeColor=#b0587e;" value="" vertex="1">
           <mxGeometry height="32" width="510" y="34" as="geometry" />
@@ -109,26 +109,26 @@
             <mxRectangle height="54" width="70" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="r_ReservationHistory_2_v" parent="r_ReservationHistory_2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;overflow=hidden;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=13;" value="old_status : text (NULL for the first record)" vertex="1">
+        <mxCell id="r_ReservationHistory_2_v" parent="r_ReservationHistory_2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;overflow=hidden;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=13;" value="old_status : text (NULL: active, cancelled, deleted, completed)" vertex="1">
           <mxGeometry height="54" width="440" x="70" as="geometry">
             <mxRectangle height="54" width="440" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="r_ReservationHistory_3" parent="t_ReservationHistory" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;strokeColor=#b0587e;" value="" vertex="1">
-          <mxGeometry height="32" width="510" y="152" as="geometry" />
+          <mxGeometry height="54" width="510" y="152" as="geometry" />
         </mxCell>
         <mxCell id="r_ReservationHistory_3_k" parent="r_ReservationHistory_3" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;whiteSpace=wrap;html=1;fontSize=13;" value="" vertex="1">
-          <mxGeometry height="32" width="70" as="geometry">
-            <mxRectangle height="32" width="70" as="alternateBounds" />
+          <mxGeometry height="54" width="70" as="geometry">
+            <mxRectangle height="54" width="70" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="r_ReservationHistory_3_v" parent="r_ReservationHistory_3" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;overflow=hidden;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=13;" value="new_status : text (NOT NULL)" vertex="1">
-          <mxGeometry height="32" width="440" x="70" as="geometry">
-            <mxRectangle height="32" width="440" as="alternateBounds" />
+        <mxCell id="r_ReservationHistory_3_v" parent="r_ReservationHistory_3" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;overflow=hidden;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=13;" value="new_status : text (NOT NULL: active, cancelled, deleted, completed)" vertex="1">
+          <mxGeometry height="54" width="440" x="70" as="geometry">
+            <mxRectangle height="54" width="440" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="r_ReservationHistory_4" parent="t_ReservationHistory" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;strokeColor=#b0587e;" value="" vertex="1">
-          <mxGeometry height="54" width="510" y="184" as="geometry" />
+          <mxGeometry height="54" width="510" y="206" as="geometry" />
         </mxCell>
         <mxCell id="r_ReservationHistory_4_k" parent="r_ReservationHistory_4" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;whiteSpace=wrap;html=1;fontSize=13;" value="" vertex="1">
           <mxGeometry height="54" width="70" as="geometry">
@@ -141,7 +141,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="r_ReservationHistory_5" parent="t_ReservationHistory" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;strokeColor=#b0587e;" value="" vertex="1">
-          <mxGeometry height="32" width="510" y="238" as="geometry" />
+          <mxGeometry height="32" width="510" y="260" as="geometry" />
         </mxCell>
         <mxCell id="r_ReservationHistory_5_k" parent="r_ReservationHistory_5" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;whiteSpace=wrap;html=1;fontSize=13;" value="" vertex="1">
           <mxGeometry height="32" width="70" as="geometry">
@@ -154,7 +154,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="t_Reservation" parent="1" style="shape=table;startSize=34;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;" value="Reservation" vertex="1">
-          <mxGeometry height="270" width="510" x="700" y="90" as="geometry" />
+          <mxGeometry height="238" width="510" x="700" y="90" as="geometry" />
         </mxCell>
         <mxCell id="r_Reservation_0" parent="t_Reservation" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;strokeColor=#b85450;" value="" vertex="1">
           <mxGeometry height="32" width="510" y="34" as="geometry" />
@@ -221,21 +221,8 @@
             <mxRectangle height="54" width="440" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="r_Reservation_5" parent="t_Reservation" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;strokeColor=#b85450;" value="" vertex="1">
-          <mxGeometry height="32" width="510" y="238" as="geometry" />
-        </mxCell>
-        <mxCell id="r_Reservation_5_k" parent="r_Reservation_5" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;overflow=hidden;whiteSpace=wrap;html=1;fontSize=13;" value="FK, UK" vertex="1">
-          <mxGeometry height="32" width="70" as="geometry">
-            <mxRectangle height="32" width="70" as="alternateBounds" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="r_Reservation_5_v" parent="r_Reservation_5" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;overflow=hidden;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=13;" value="rescheduled_from_id : integer (NULL)" vertex="1">
-          <mxGeometry height="32" width="440" x="70" as="geometry">
-            <mxRectangle height="32" width="440" as="alternateBounds" />
-          </mxGeometry>
-        </mxCell>
         <mxCell id="t_ExamAttempt" parent="1" style="shape=table;startSize=34;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;" value="ExamAttempt" vertex="1">
-          <mxGeometry height="270" width="510" x="700" y="430" as="geometry" />
+          <mxGeometry height="270" width="510" x="700" y="398" as="geometry" />
         </mxCell>
         <mxCell id="r_ExamAttempt_0" parent="t_ExamAttempt" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;html=1;strokeColor=#d6b656;" value="" vertex="1">
           <mxGeometry height="32" width="510" y="34" as="geometry" />
@@ -700,14 +687,6 @@
         </mxCell>
         <mxCell id="e10" edge="1" parent="1" source="r_ExamAttempt_2" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;endArrow=ERzeroToOne;startArrow=ERmany;endFill=0;startFill=0;endSize=12;startSize=12;" target="r_Route_0">
           <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e_self" edge="1" parent="1" source="r_Reservation_5" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;endArrow=ERzeroToOne;startArrow=ERzeroToOne;endFill=0;startFill=0;endSize=12;startSize=12;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="r_Reservation_0">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="660" y="344" />
-              <mxPoint x="660" y="140" />
-            </Array>
-          </mxGeometry>
         </mxCell>
         <mxCell id="title" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=16;" value="schema driving_test" vertex="1">
           <mxGeometry height="36" width="240" x="1030" y="20" as="geometry" />

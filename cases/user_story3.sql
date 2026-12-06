@@ -17,6 +17,10 @@ WHERE session_id = 620;
 
 COMMIT;
 
+--Перевіряємо чи слот доступний
+SELECT session_id, status
+FROM TestSession
+WHERE session_id = 620;
 
 -- Запускаємо по черзі в двох різних сесіях
 BEGIN;
@@ -28,11 +32,17 @@ FOR UPDATE;
 
 -- Починаємо бронювання
 INSERT INTO Reservation (candidate_id, session_id, status)
-VALUES (1, 620, 'active');
-
+SELECT 1, 620, 'active'
+WHERE EXISTS (
+    SELECT 1
+    FROM TestSession
+    WHERE session_id = 620
+      AND status = 'available'
+);
 UPDATE TestSession
 SET status = 'booked'
-WHERE session_id = 620;
+WHERE session_id = 620
+  AND status = 'available';
 
 COMMIT;
 
