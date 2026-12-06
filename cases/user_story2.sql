@@ -20,7 +20,7 @@ SELECT ts.session_id, ts.status
 FROM TestSession AS ts
 JOIN Reservation AS r ON r.session_id = ts.session_id
 WHERE r.reservation_id = 753
-AND ts.start_time - INTERVAL '2 hours' >= '2026-12-09 08:00:00+02';
+AND ts.start_time - INTERVAL '2 hours' >= '2026-12-19 08:00:00+02';
 
 UPDATE Reservation
 SET status = 'cancelled'
