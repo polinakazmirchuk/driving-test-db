@@ -253,6 +253,33 @@ WHERE session_id = 719;
 
 
 
+-- Відновлюємо початковий стан бази даних після транзакції 2
+BEGIN;
+
+-- Видаляємо запис про створення бронювання з історії
+DELETE FROM ReservationHistory
+WHERE reservation_id IN (
+    SELECT reservation_id
+    FROM Reservation
+    WHERE candidate_id = 224
+        AND session_id = 719
+);
+
+-- Видаляємо створене бронювання
+DELETE FROM Reservation
+WHERE candidate_id = 224
+    AND session_id = 719;
+
+-- Повертаємо іспитовому слоту статус available
+UPDATE TestSession
+SET status = 'available'
+WHERE session_id = 719;
+
+COMMIT;
+
+
+
+
 -- Тестування місячного ліміту
 -- Перевіряємо всі бронювання кадидата 224
 SELECT
