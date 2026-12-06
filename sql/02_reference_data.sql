@@ -1,3 +1,4 @@
+-- про всяк випадок, бо 01 і 02 запускаються одразу разом
 SET search_path TO driving_test, public;
 SET timezone TO 'Europe/Kyiv';
 
