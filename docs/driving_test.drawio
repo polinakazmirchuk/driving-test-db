@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="ER model" id="er">
-    <mxGraphModel dx="3570" dy="2344" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2570" pageHeight="1300" math="0" shadow="0">
+    <mxGraphModel dx="2678" dy="1758" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2570" pageHeight="1300" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -682,10 +682,10 @@
         <mxCell id="e8" edge="1" parent="1" source="r_ReservationHistory_1" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;endSize=12;startSize=12;" target="r_Reservation_0">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e9" edge="1" parent="1" source="r_ExamAttempt_1" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;endArrow=ERone;startArrow=ERzeroToOne;endFill=0;startFill=0;endSize=12;startSize=12;" target="r_Reservation_0">
+        <mxCell id="e9" edge="1" parent="1" source="r_ExamAttempt_1" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;endArrow=ERone;startArrow=ERone;endFill=0;startFill=0;endSize=12;startSize=12;" target="r_Reservation_0">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e10" edge="1" parent="1" source="r_ExamAttempt_2" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;endArrow=ERzeroToOne;startArrow=ERmany;endFill=0;startFill=0;endSize=12;startSize=12;" target="r_Route_0">
+        <mxCell id="e10" edge="1" parent="1" source="r_ExamAttempt_2" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;endSize=12;startSize=12;" target="r_Route_0">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="title" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=16;" value="schema driving_test" vertex="1">

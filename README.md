@@ -12,7 +12,7 @@
 
 1. Скачати репозиторій https://github.com/polinakazmirchuk/driving-test-db.git
 2. Потрібен Docker Desktop (має бути запущений).
-3. Відкрити термінал в папці проєкт, і запустити:
+3. Відкрити термінал в папці проєктy, і запустити:
    ```bash
    docker compose up -d
    ```
@@ -33,18 +33,17 @@ docker compose exec -T db psql -U examiner -d driving_test -v ON_ERROR_STOP=1 --
 docker compose down -v
 docker compose up -d
 ```
-
 ## Структура
 
 ```
 driving-test-db/
-├── README.md                      інструкція із запуску
-├── docker-compose.yml             PostgreSQL 17 + pgAdmin
+├── README.md                       інструкція із запуску
+├── docker-compose.yml              PostgreSQL 17 + pgAdmin
 ├── .gitignore
-├── sql/                           запускаються автоматично при першому старті
-│   ├── 01_schema.sql              схема: таблиці, ключі, обмеження
-│   └── 02_reference_data.sql      завантаження даних з CSV
-├── data/                          дані (CSV)
+├── sql/                            запускаються автоматично при першому старті
+│   ├── 01_schema.sql               схема: таблиці, ключі, обмеження
+│   └── 02_reference_data.sql       завантаження даних з CSV
+├── data/                           дані (CSV)
 │   ├── service_centers.csv
 │   ├── examiners.csv
 │   ├── test_vehicles.csv
@@ -54,20 +53,24 @@ driving-test-db/
 │   ├── reservations.csv
 │   ├── reservation_history.csv
 │   └── exam_attempts.csv
-├── cases/                         запускаються вручну в pgAdmin
-│   ├── user_story1.sql            бронювання слоту
-│   ├── user_story2.sql            скасування, пізнє скасування, неявка
-│   ├── user_story3.sql            двоє кандидатів на один слот
-│   ├── user_story4.sql            повторне бронювання, перевірка правил
-│   ├── user_story5.sql            внесення результату іспиту
-│   ├── query1.sql – query5.sql    бізнес-запити
-│   ├── index_user_story4.sql      експеримент з індексом
-│   └── exec_plans_indexes_us4.txt плани виконання до/після індексу
+├── cases/                          запускаються вручну в pgAdmin
+│   ├── user_story1.sql             бронювання слоту
+│   ├── user_story2.sql             скасування, пізнє скасування, неявка
+│   ├── user_story3.sql             двоє кандидатів на один слот
+│   ├── user_story4.sql             повторне бронювання, перевірка правил
+│   ├── user_story5.sql             внесення результату іспиту
+│   ├── query1.sql – query5.sql     бізнес-запити
+│   ├── index_user_story4.sql       індекс для User Story 4
+│   ├── exec_plans_indexes_us4.txt  плани виконання до/після індексу (US4)
+│   ├── index_query3.sql            індекс для Query 3
+│   └── index_plans_query3.md       плани виконання до/після індексу (Query 3)
 ├── docs/
-│   ├── driving_test.drawio        ER-діаграма (джерело)
-│   └── driving_test.pdf           ER-діаграма (PDF)
+│   ├── driving_test.drawio         ER-діаграма (джерело)
+│   ├── driving_test.png            ER-діаграма (картинка)
+│   ├── report.pdf                  звіт
+│   └── presentation.pdf            презентація
 └── pgadmin/
-    └── servers.json               автопідключення pgAdmin до бази
+    └── servers.json                автопідключення pgAdmin до бази
 ```
 
 
