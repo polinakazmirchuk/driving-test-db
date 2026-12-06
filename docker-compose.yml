@@ -1,4 +1,4 @@
-services:
+services:   # База даних: PostgreSQL 17 з логіном, паролем і назвою бази
   db:
     image: postgres:17
     container_name: driving_test_db
@@ -6,13 +6,18 @@ services:
       POSTGRES_USER: examiner
       POSTGRES_PASSWORD: parallel_parking
       POSTGRES_DB: driving_test
+      # Порт ноута : порт у контейнері
     ports:
       - "5432:5432"
+
+      # Папки, підключені всередину: SQL-скрипти (виконуються при першому старті),
+      # CSV з даними і сховище, де база зберігає дані між запусками
     volumes:
       - ./sql:/docker-entrypoint-initdb.d:ro
       - ./data:/data:ro
       - pgdata:/var/lib/postgresql/data
 
+  # pgAdmin: вебінтерфейс для бази
   pgadmin:
     image: dpage/pgadmin4
     container_name: driving_test_pgadmin
@@ -21,12 +26,15 @@ services:
       PGADMIN_DEFAULT_PASSWORD: parallel_parking
     ports:
       - "5050:80"
+
+     # Готове підключення до бази і сховище налаштувань pgAdmin
     volumes:
       - ./pgadmin/servers.json:/pgadmin4/servers.json:ro
       - pgadmin_data:/var/lib/pgadmin
     depends_on:
       - db
 
+# Сховища, які не зникають після зупинки контейнерів
 volumes:
   pgdata:
   pgadmin_data:
